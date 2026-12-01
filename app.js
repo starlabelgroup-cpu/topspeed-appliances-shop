@@ -14,6 +14,7 @@ var ICON_PATHS = {
   microwave: '<rect x="3" y="6" width="18" height="12" rx="2"/><rect x="6" y="9" width="9" height="6" rx="1"/><path d="M18 10h.01M18 14h.01"/>',
   disposal: '<circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M8 9l8 6M16 9l-8 6"/>',
   other: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12h6M12 9v6"/>',
+  commercial: '<path d="M4 21V10l1.6-5h12.8L20 10v11"/><path d="M4 21h16M9.5 21v-5.5h5V21M4 10h16"/>',
   truck: '<path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="1.8"/><circle cx="16" cy="18" r="1.8"/>',
   shield: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
   tag: '<path d="M3 12V4h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.6"/>',
@@ -38,9 +39,10 @@ var CATEGORIES = [
   { key: 'FREEZER_ICE_MAKER', label: 'Freezers & Ice Makers', icon: 'freezer', blurb: 'Freezers & ice makers' },
   { key: 'MICROWAVE', label: 'Microwaves', icon: 'microwave', blurb: 'Countertop & over-range' },
   { key: 'GARBAGE_DISPOSAL', label: 'Garbage Disposals', icon: 'disposal', blurb: 'Disposals & more' },
+  { key: 'COMMERCIAL', label: 'Commercial Appliances', icon: 'commercial', blurb: 'For restaurants, laundromats & facilities' },
   { key: 'OTHER', label: 'More Appliances', icon: 'other', blurb: 'Other quality finds' }
 ];
-function catInfo(key) { for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].key === key) return CATEGORIES[i]; return CATEGORIES[8]; }
+function catInfo(key) { for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].key === key) return CATEGORIES[i]; return CATEGORIES[CATEGORIES.length - 1]; }
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function money(cents) { return '$' + (Number(cents || 0) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 function getCart() { try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch (e) { return []; } }
