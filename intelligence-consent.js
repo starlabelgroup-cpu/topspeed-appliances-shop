@@ -69,6 +69,7 @@ window.TSOS_IQ_PROPERTY = 'TS-WEB-006';
 
   var sdkPromise = null;
   var barEl = null;
+  var barObserver = null; /* P-130 D-104: keep --tsiq-h measured live */
 
   function getChoice() {
     try { return window.localStorage.getItem(CHOICE_KEY); } catch (e) { return null; }
@@ -144,6 +145,7 @@ window.TSOS_IQ_PROPERTY = 'TS-WEB-006';
     if (document.body) document.body.style.paddingTop = '';
     /* P-127 D-101: sticky headers offset by --tsiq-h; clear it. */
     document.documentElement.style.removeProperty('--tsiq-h');
+    if (barObserver) { barObserver.disconnect(); barObserver = null; }
   }
   function reserveTop() {
     /* P-109 D-81: fixed overlay must not clip the header logo -
@@ -207,6 +209,15 @@ window.TSOS_IQ_PROPERTY = 'TS-WEB-006';
     if (document.body) document.body.insertBefore(barEl, document.body.firstChild);
     reserveTop();
     window.addEventListener('resize', reserveTop);
+    /* P-130 D-104: the bar can re-wrap after fonts load or the viewport
+       settles; a one-time measurement left --tsiq-h stale and scrolled
+       text ghosted through the slit under the bar. Re-measure live. */
+    if (window.ResizeObserver && barEl) {
+      barObserver = new ResizeObserver(reserveTop);
+      barObserver.observe(barEl);
+    }
+    if (window.requestAnimationFrame) window.requestAnimationFrame(reserveTop);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserveTop);
   }
 
   function addFooterLink() {

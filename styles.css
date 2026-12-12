@@ -62,3 +62,13 @@ body .tsq-btn{left:calc(18px + (100vw - 30px)/2)!important;right:auto!important}
 body .tsw-btn{left:calc(24px + 3*(100vw - 30px)/4)!important;right:auto!important}
 #sg-root .sg-card,body .tsp-panel,body .tsq-panel,body .tsw-panel{bottom:calc(64px + env(safe-area-inset-bottom,0px))!important}
 }
+
+/* P-130 D-104b (2026-12-12): consent banner / sticky header stacking.
+   Header was 97% opaque and stuck exactly at --tsiq-h, so scrolled hero
+   subcopy ghosted through it and any stale bar-height measurement left a
+   slit between the fixed consent bar and the header showing scrolled text.
+   Fully opaque header, 1px overlap under the consent bar, and anchor
+   scroll clearance for consent bar + header. No copy/price/logo change. */
+header.site{top:calc(max(var(--tsiq-h,0px) - 1px,0px));background:#0E0E10;isolation:isolate}
+html{scroll-padding-top:calc(var(--tsiq-h,0px) + 124px)}
+.hero,section[id]{scroll-margin-top:calc(var(--tsiq-h,0px) + 124px)}
