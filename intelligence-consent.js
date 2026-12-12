@@ -142,11 +142,19 @@ window.TSOS_IQ_PROPERTY = 'TS-WEB-006';
     barEl = null;
     /* P-109 D-81: release the reserved top space. */
     if (document.body) document.body.style.paddingTop = '';
+    /* P-127 D-101: sticky headers offset by --tsiq-h; clear it. */
+    document.documentElement.style.removeProperty('--tsiq-h');
   }
   function reserveTop() {
     /* P-109 D-81: fixed overlay must not clip the header logo -
        reserve exactly the bar's measured height while it shows. */
-    if (barEl && document.body) document.body.style.paddingTop = barEl.offsetHeight + 'px';
+    if (barEl && document.body) {
+      document.body.style.paddingTop = barEl.offsetHeight + 'px';
+      /* P-127 D-101: publish the bar height so sticky headers sit
+         fully below the fixed consent bar on scroll instead of
+         sliding under it and leaving a clipped sliver. */
+      document.documentElement.style.setProperty('--tsiq-h', barEl.offsetHeight + 'px');
+    }
   }
 
   function el(tag, className, text) {

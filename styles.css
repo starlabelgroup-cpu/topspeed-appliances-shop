@@ -2,7 +2,7 @@
 *{box-sizing:border-box}html,body{margin:0;padding:0}body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--black);line-height:1.5;overflow-x:hidden}
 a{color:inherit}img,svg{max-width:100%}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-header.site{position:sticky;top:0;z-index:50;background:rgba(14,14,16,.97);color:#fff;border-bottom:3px solid var(--red)}
+header.site{position:sticky;top:var(--tsiq-h,0px);/* P-127 D-101 consent/header stacking */z-index:50;background:rgba(14,14,16,.97);color:#fff;border-bottom:3px solid var(--red)}
 .header-in{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}.logo img{width:44px;height:44px;border-radius:10px;background:#fff;padding:3px;object-fit:contain;flex:none}/* P-113/D-85: inset so icon corners/edges are not clipped by radius */
 .logo b{font-size:17px;letter-spacing:.06em;display:block;line-height:1.1}.logo span{color:var(--red);font-size:12px;letter-spacing:.28em;font-weight:700}
