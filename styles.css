@@ -73,17 +73,24 @@ header.site{top:calc(max(var(--tsiq-h,0px) - 1px,0px));background:#0E0E10;isolat
 html{scroll-padding-top:calc(var(--tsiq-h,0px) + 124px)}
 .hero,section[id]{scroll-margin-top:calc(var(--tsiq-h,0px) + 124px)}
 
-/* P-149/P-150 APR-20261214-043 D-152+D-149 shop (CSS only, no copy/price/logo):
-   fixed consent bar + sticky nav clearance so scrolled card tops and the
-   rotation/sponsored line are never cut behind them; live-AD player space
-   reserved at a stable height; promo card row grids/wraps with no void,
-   no horizontal scrollbar, no clipped card. */
+/* P-151 PT-545 D-152 residual (CSS only, no copy/price/logo): the
+   P-149 player min-height (548px/660px) overrode the rotation embed's
+   fixed cap (320px desktop / 380px tablet / min(54dvh,540px) mobile),
+   pushing Book/Create/Call down so they sat half-clipped beneath the
+   fixed consent bar + sticky nav. Player now carries no host
+   min-height (embed cap governs, expansion shifts nothing), ticker +
+   actions never shrink/slice, and body clears the fixed consent bar
+   by its live-measured --tsiq-h (published by intelligence-consent.js,
+   removed on choice) so no button row is ever beneath it. */
+body{padding-top:var(--tsiq-h,0px)}
 html{scroll-padding-top:calc(var(--tsiq-h,0px) + 168px)}
 #data-adstream-live-player,[data-fly-rotation],[data-promo-7],section[id]{scroll-margin-top:calc(var(--tsiq-h,0px) + 168px)}
-#data-adstream-live-player{min-height:548px;max-width:100%;overflow-x:clip;box-sizing:border-box;padding-bottom:28px}
-#data-adstream-live-player>div{min-height:512px;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+#data-adstream-live-player{min-height:0;max-width:100%;overflow-x:clip;box-sizing:border-box}
+#data-adstream-live-player>div{min-height:0;box-sizing:border-box}
+#data-adstream-live-player .adstream-actions,#data-adstream-live-player .adstream-progress,#data-adstream-live-player .adstream-rotation-line{flex:none}
+#data-adstream-live-player .adstream-actions{position:relative;z-index:1}
 [data-fly-rotation]{max-width:100%;overflow-x:clip;box-sizing:border-box}
 [data-promo-7]{max-width:100%;box-sizing:border-box}
 [data-promo-7]>div:last-child{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;overflow:visible!important}
 [data-promo-7] [data-promo-brand]{min-width:0!important;max-width:100%;box-sizing:border-box;overflow-wrap:break-word}
-@media(max-width:760px){html{scroll-padding-top:calc(var(--tsiq-h,0px) + 132px)}#data-adstream-live-player,[data-fly-rotation],[data-promo-7],section[id]{scroll-margin-top:calc(var(--tsiq-h,0px) + 132px)}#data-adstream-live-player{min-height:660px}#data-adstream-live-player>div{min-height:624px}[data-promo-7]>div:last-child{grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr))}}
+@media(max-width:760px){html{scroll-padding-top:calc(var(--tsiq-h,0px) + 132px)}#data-adstream-live-player,[data-fly-rotation],[data-promo-7],section[id]{scroll-margin-top:calc(var(--tsiq-h,0px) + 132px)}[data-promo-7]>div:last-child{grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr))}}
