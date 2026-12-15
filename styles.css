@@ -124,3 +124,11 @@ body [id],.hero,section,section[id],[data-fly-rotation],#data-adstream-live-play
 body .tsp-btn,body .tsw-btn,#sg-root .sg-btn,body .tsq-btn,#speedyBtn,.speedy-fab,[data-tsp-reserve]{margin-bottom:14px!important}
 @media(max-width:760px){#sg-root .sg-btn,body .tsp-btn,body .tsq-btn,body .tsw-btn,[data-tsp-reserve]{margin-bottom:6px!important}}
 footer.site{padding-bottom:104px}
+
+/* P-154 PT-548 D-157 (CSS only): pills fully inside viewport (embed sets
+   12px inline; margins add inset), Guide no transform tuck, Ask Speedy
+   bottom clear, card rows never sliced by header strip at rest. */
+.tsp-btn:not(.tsp-docked),.sg-btn{margin-left:10px!important;transform:none!important;transition:opacity .18s ease,visibility .18s ease!important}
+.tsq-btn,.tsw-btn,#speedyBtn{margin-right:10px!important;transform:none!important}
+#speedyBtn{margin-bottom:24px!important}
+section,.card,[class*="card"]{scroll-margin-top:calc(var(--ts-shop-scroll-clear,180px) + 16px)}
