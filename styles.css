@@ -94,3 +94,33 @@ html{scroll-padding-top:calc(var(--tsiq-h,0px) + 168px)}
 [data-promo-7]>div:last-child{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;overflow:visible!important}
 [data-promo-7] [data-promo-brand]{min-width:0!important;max-width:100%;box-sizing:border-box;overflow-wrap:break-word}
 @media(max-width:760px){html{scroll-padding-top:calc(var(--tsiq-h,0px) + 132px)}#data-adstream-live-player,[data-fly-rotation],[data-promo-7],section[id]{scroll-margin-top:calc(var(--tsiq-h,0px) + 132px)}[data-promo-7]>div:last-child{grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr))}}
+
+/* P-152 PT-546 D-155/D-152 residual (CSS/spacing only, no copy/price/
+   logo/spend): consent-bar/header scroll clearance + pill bottoms.
+   Root cause: the rotation embed injects, AFTER styles.css,
+   html{scroll-padding-top:var(--ts-header-offset,12px)} and
+   [id]{scroll-margin-top:var(--ts-header-offset,12px)}; its offset
+   only counts fixed/sticky header/nav elements already at viewport
+   top, so at rest it misses the fixed consent bar (a div) and the
+   sticky shop header sitting below the Overdrive band, collapsing
+   the P-151 clearance to 12px and slicing the live-ad headline and
+   "More from Top Speed" card tops on scroll/anchor landing. The
+   sticky header also wraps its nav to a second row (~183px desktop,
+   taller on phones), exceeding the P-151 168px/132px clearance.
+   Below: clearance is !important (embed injection cannot collapse
+   it), sized consent var(--tsiq-h) + wrapped-header height + gap at
+   every width, applied to the player, its headline, the promo card
+   row/cards and every anchor target. Pill bottoms: embed JS sets
+   inline bottom !important (12px base), which host CSS cannot
+   override, so the whole pill stack is lifted by margin-bottom
+   (bottom offsets the margin edge) — Offers/Ask Speedy bottoms sit
+   fully inside the viewport at rest, stack gaps preserved. */
+:root{--ts-shop-scroll-clear:calc(var(--tsiq-h,0px) + 212px)}
+html{scroll-padding-top:max(var(--ts-shop-scroll-clear),var(--ts-header-offset,0px))!important}
+body [id],.hero,section,section[id],[data-fly-rotation],#data-adstream-live-player,#data-adstream-live-player .adstream-headline,[data-promo-7],.adstream-promo,.adstream-promo-cards,.adstream-promo-card,[data-ts-ad]{scroll-margin-top:max(var(--ts-shop-scroll-clear),var(--ts-header-offset,0px))!important}
+@media(max-width:1023px){:root{--ts-shop-scroll-clear:calc(var(--tsiq-h,0px) + 236px)}}
+@media(max-width:760px){:root{--ts-shop-scroll-clear:calc(var(--tsiq-h,0px) + 264px)}}
+@media(max-width:420px){:root{--ts-shop-scroll-clear:calc(var(--tsiq-h,0px) + 292px)}}
+body .tsp-btn,body .tsw-btn,#sg-root .sg-btn,body .tsq-btn,#speedyBtn,.speedy-fab,[data-tsp-reserve]{margin-bottom:14px!important}
+@media(max-width:760px){#sg-root .sg-btn,body .tsp-btn,body .tsq-btn,body .tsw-btn,[data-tsp-reserve]{margin-bottom:6px!important}}
+footer.site{padding-bottom:104px}
