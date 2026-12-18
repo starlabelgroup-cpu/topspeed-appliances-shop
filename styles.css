@@ -132,3 +132,10 @@ footer.site{padding-bottom:104px}
 .tsq-btn,.tsw-btn,#speedyBtn{margin-right:10px!important;transform:none!important}
 #speedyBtn{margin-bottom:24px!important}
 section,.card,[class*="card"]{scroll-margin-top:calc(var(--ts-shop-scroll-clear,180px) + 16px)}
+/* ts-p167/P-175 2026-12-18 approved: bottom clearance, consent-link indent, LIVE contrast — spacing/contrast only */
+body{padding-bottom:150px}
+footer.site{margin-bottom:0}
+footer.site>.tsiq-footlink{margin-left:max(20px,calc((100% - 1180px)/2 + 20px))}
+[data-fly-rotation]{scroll-margin-bottom:180px}[data-fly-rotation]>div{max-width:100%;overflow-wrap:break-word}
+#data-adstream-live-player .adstream-promo,[data-fly-rotation] .adstream-promo{color:#fff}#data-adstream-live-player .adstream-meta span,[data-fly-rotation] .adstream-meta span{opacity:1!important}
+
